@@ -8,7 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip spamgod24.zip
+      - run: unzip "$(ls spamgod[0-9]*.zip | sort -V | tail -1)"
       - uses: geode-sdk/build-geode-mod@main
         with:
           target: ${{ matrix.target }}
